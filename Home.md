@@ -19,6 +19,7 @@ Zero-Lab is a research and engineering platform designed to implement and evalua
 - [[Architecture]]
 - [[Engineering]]
 - [[Games]]
+- [[Commands]]
 
 ## Project Links
 - [Main Repository](https://github.com/Shoko-official/Zero-Lab)
