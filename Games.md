@@ -1,21 +1,46 @@
-# Game Adapters
+# Games
 
-## Supported Games
-The platform includes built-in adapters for several environments to facilitate debugging and showcase performance.
+Zero Lab uses game adapters to keep search, replay, training, and evaluation game-agnostic.
 
-### Toy Domains
-- Tic-Tac-Toe: A 3x3 board game used for rapid iteration and smoke tests.
-- Connect Four: A 6x7 board game used for initial AlphaZero and MuZero learning validation.
+## Supported Adapters
 
-### Showcase Domains
-- [Chess Adapter](https://github.com/Shoko-official/Zero-Lab/blob/main/src/zero_lab/games/chess.py): A complex action space environment using `python-chess`.
+### Tic Tac Toe
 
-## Adding a New Game
-To add a new environment, implement the `BaseGame` interface in [src/zero_lab/games/base.py](https://github.com/Shoko-official/Zero-Lab/blob/main/src/zero_lab/games/base.py).
+Small deterministic board game used for fast search, replay, batching, and evaluation checks.
 
-### Requirements
-- **Step function**: Handle move application and state updates.
-- **Legal move generation**: Return a boolean mask of all valid actions.
-- **Terminal detection**: Identify wins, losses, or draws.
-- **Serialization**: Provide compact representation for replay storage.
-- **Perspective handling**: Ensure observations are from the current player's perspective.
+### Connect Four
+
+Larger toy domain used for AlphaZero-style evaluation and batch-shape validation.
+
+### Chess
+
+Chess is backed by `python-chess` for legal move generation and terminal outcome detection.
+
+The adapter provides:
+
+- FEN serialization,
+- canonical observations,
+- AlphaZero-style action encoding,
+- legal action masks,
+- legal UCI move reconstruction for showcase reports.
+
+The Chess showcase runner records every played ply as UCI plus the resulting FEN, so public reports can be inspected and replayed.
+
+## Adapter Requirements
+
+Every game state must provide:
+
+- deterministic reset from seed,
+- legal action generation,
+- transition validation,
+- terminal detection,
+- outcome from a requested player perspective,
+- canonical current-player observation,
+- compact serialization for replay and reports.
+
+## Current Limitations
+
+- Chess training is not implemented.
+- External engine matches are not implemented.
+- Opening books are not implemented.
+- Showcase evaluation currently uses fixed-seed baseline agents only.

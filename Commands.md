@@ -1,52 +1,57 @@
-# Useful Commands
-
-This page lists the primary commands used for installing, verifying, and developing within the Zero-Lab environment.
+# Commands
 
 ## Installation
-Set up the environment in editable mode with all development dependencies.
+
 ```bash
 python -m pip install -e .[dev]
 ```
 
-## Verification & Smoke Tests
-Quickly verify the integrity of the installation and core logic.
+## Runtime Smoke Checks
+
 ```bash
-# Run the built-in smoke test suite
 zero-lab smoke-test
-
-# List all currently available game adapters
 zero-lab list-games
+zero-lab show-config
 ```
 
-## Testing
-Run the comprehensive test suite to ensure architectural and numeric correctness.
+## AlphaZero Search
+
 ```bash
-# Run all unit and integration tests
+zero-lab search-demo --simulations 16
+```
+
+## Self-Play And Replay
+
+```bash
+zero-lab self-play-demo --simulations 4 --output runs/self-play/tic-tac-toe.jsonl
+zero-lab replay-summary runs/self-play/tic-tac-toe.jsonl
+zero-lab replay-batch-summary runs/self-play/tic-tac-toe.jsonl --batch-size 32
+```
+
+## Evaluation
+
+```bash
+zero-lab evaluate --games tic_tac_toe --simulations 4
+zero-lab evaluate --games tic_tac_toe connect_four --games-per-side 2 --seed 7
+```
+
+## Chess Showcase
+
+```bash
+zero-lab chess-evaluate --max-plies 4 --simulations 1
+zero-lab chess-evaluate --output runs/evaluation/chess-showcase.json
+```
+
+## Verification
+
+```bash
 python -m pytest
-
-# Run tests for a specific module (e.g., Chess)
-python -m pytest tests/test_chess.py
+python -m ruff check .
+python -m mypy src tests
 ```
 
-## Development & Quality Control
-Maintain project standards for formatting, linting, and type checking.
-```bash
-# Check for linting issues
-ruff check .
+## Notes
 
-# Automatically format the codebase
-ruff format .
-
-# Run static type analysis
-mypy .
-```
-
-## Search & Profiling (Planned)
-Future commands for search evaluation and hardware profiling.
-```bash
-# Benchmark MCTS throughput (Phase 7)
-zero-lab profile-search
-
-# Run an evaluation tournament between agents (Phase 3)
-zero-lab tournament --agent-a random --agent-b latest
-```
+- The commands are intentionally small and reproducible.
+- Chess showcase evaluation is a public measurement flow, not a heavy training run.
+- Evaluation reports are JSON-ready and include seeds, configs, results, and limitations.

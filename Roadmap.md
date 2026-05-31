@@ -1,63 +1,39 @@
-# Implementation Roadmap
+# Roadmap
 
-The project follows a staged implementation plan, moving from foundational infrastructure to optimized distributed scale.
+The roadmap is staged so correctness, reproducibility, and public contracts are established before scale work.
 
-## Phase 1: Foundation
-Establish the project as an installable and testable package.
-- Repository structure and package metadata.
-- Configuration and logging systems.
-- Seed management and CI lint/test commands.
-- Minimal toy game adapters.
+## Completed Foundation
 
-## Phase 2: Correct Search
-Implement the core Monte Carlo Tree Search data structures.
-- Environment contract and PUCT implementation.
-- Tree node storage and expansion logic.
-- Visit-count policy target generation.
-- Toy game search verification.
+- Package structure and CLI.
+- Runtime config, logging, and deterministic seeding.
+- Game adapters for Tic Tac Toe, Connect Four, and Chess.
+- AlphaZero and MuZero model contracts.
+- AlphaZero PUCT search.
+- Self-play replay records and replay summaries.
+- AlphaZero training batches.
+- PyTorch tensor adapters and AlphaZero losses.
+- Baseline evaluation harness.
+- Checkpoint promotion reports.
+- Batched inference path and latency measurement.
+- Chess showcase evaluation.
 
-## Phase 3: AlphaZero MVP
-Complete the self-play and training loop for AlphaZero.
-- Model interface and self-play actor.
-- Replay storage (writer/reader).
-- Training loop with checkpointing.
-- Connect Four learning run.
+## Near-Term Work
 
-## Phase 4: Chess Showcase
-Add a complex domain to validate the engine scale.
-- Chess state adapter and move encoding.
-- Position serialization (FEN/UCI).
-- Baseline matches against external engines.
-- Training reports.
+- Checkpoint file format and loading.
+- Model-backed evaluation agents.
+- Persistent run directories for public reports.
+- More complete training loop integration.
+- Larger reproducible evaluation schedules.
 
-## Phase 5: MuZero MVP
-Introduce learned latent dynamics.
-- Representation, dynamics, and prediction networks.
-- Latent MCTS implementation.
-- Unrolled training targets and reward support.
-- Toy domain learning checks.
+## Later Work
 
-## Phase 6: Modern Search Variants
-Optimize policy improvement and data efficiency.
-- Gumbel AlphaZero and Gumbel MuZero.
-- Reanalyze pipeline integration.
-- Ablation reports against baseline PUCT.
+- SPRT and fuller rating ladders.
+- Distributed self-play actors.
+- Reanalyze.
+- MuZero search and training path.
+- Hardware profiling dashboards.
+- Native search storage if profiling justifies it.
 
-## Phase 7: Hardware Optimization
-Improve throughput and resource utilization.
-- Inference batching scheduler.
-- GPU utilization profiling and dashboards.
-- Optimization paths (torch.compile, ONNX, TensorRT).
-- Native MCTS bottlenecks move to C++/Rust if justified.
+## Guiding Principle
 
-## Phase 8: Distributed Scale
-Scale horizontally after single-machine saturation.
-- Multi-process actor orchestration.
-- Remote replay ingestion and fault tolerance.
-- Worker health monitoring.
-
-## Phase 9: Showcase Release
-Finalize documentation and benchmarks for public release.
-- Architecture documentation and example configurations.
-- Reproducible benchmark reports.
-- Known limitations and future research roadmap.
+Do not optimize or distribute behavior before the reference path is stable, tested, and documented.
